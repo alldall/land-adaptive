@@ -1,0 +1,100 @@
+.cashback {
+    margin: 0 0 61px 0;
+
+    @include vp-1024 {
+        margin: 0 0 100px 0;
+    }
+
+    @include vp-1304 {
+        margin: 0 0 120px 0;
+    }
+
+    &__wrapper {
+        padding: 8px 0 8px 20px;
+        border-radius: 16px;
+        display: flex;
+        flex-direction: row;
+        background-color: $color-alice-blue;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+        min-height: 100px;
+        z-index: 1;
+
+        @include vp-1024 {
+            padding: 48px 20px 48px 100px;
+        }
+
+        @include vp-1304 {
+            padding: 48px 20px 48px 120px;
+        }
+
+        &::after {
+            content:"";
+            position: absolute;
+            background-size: contain;
+            background-image: url(/images/cashback.png);
+            width: 125px;
+            height: 84px;
+            background-repeat: no-repeat;
+            right: 0;
+            top: 8px;
+            z-index: 0;
+
+            @include vp-768 {
+                right: 40px;
+                top: -16px;
+                width: 175px;
+                height: 116px;
+                background-image: url(/images/cashback-tablet.png);
+            }
+
+            @include vp-1024 {
+                background-image: url(/images/cashback-desktop.png);
+                width: 260px;
+                height: 175px;
+                top: -21px;
+            }
+
+            @include vp-1304 {
+                right: 184px;
+            }
+        }
+    }
+
+    &__header {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-width: 320px;
+    }
+
+    &__tittle {
+        font-weight: 600;
+        font-size: 18px;
+        line-height: 24px;
+        color: $color-black-russian;
+
+        @include vp-1024 {
+            font-size: 24px;
+            line-height: 28px;
+        }
+    }
+
+    &__description {
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 18px;
+        color: $color-black-russian;
+        width: 167px;
+
+        @include vp-768 {
+            width: fit-content;
+        }
+
+        @include vp-1024 {
+            font-size: 16px;
+            line-height: 22px;
+        }
+    }
+}
